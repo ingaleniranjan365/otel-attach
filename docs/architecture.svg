@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <title>otel-attach architecture: detect, plan, attach and verify write .observability/; the service runs with OpenTelemetry attached and sends OTLP to a Collector, which feeds Jaeger, Prometheus and OpenSearch, with Grafana on top</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44546a"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #9aa7b8; stroke-width: 1.2; }
+      .tool { fill: #eef3fb; stroke: #5b7db1; stroke-width: 1.4; }
+      .svc { fill: #f3f8ef; stroke: #6c9a4f; stroke-width: 1.4; }
+      .col { fill: #fdf3e7; stroke: #c98a3a; stroke-width: 1.4; }
+      .be { fill: #f6f1fb; stroke: #8a6bb8; stroke-width: 1.4; }
+      .h { font-weight: 600; font-size: 14px; fill: #1f2a37; }
+      .t { fill: #3a4656; }
+      .s { fill: #5d6b7c; font-size: 12px; }
+      .ln { stroke: #44546a; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+      .dash { stroke-dasharray: 5 4; }
+      .lab { fill: #44546a; font-size: 12px; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="980" height="600" fill="#fafbfc"/>
+
+  <!-- otel-attach -->
+  <rect class="tool" x="30" y="24" width="920" height="92" rx="10"/>
+  <text class="h" x="50" y="50">otel-attach (CLI or MCP server for a coding agent)</text>
+  <g class="t">
+    <rect class="box" x="50" y="64" width="190" height="38" rx="6"/><text x="64" y="88"><tspan font-weight="600">detect</tspan>: languages, ports</text>
+    <rect class="box" x="270" y="64" width="190" height="38" rx="6"/><text x="284" y="88"><tspan font-weight="600">plan</tspan>: the files, and why</text>
+    <rect class="box" x="490" y="64" width="210" height="38" rx="6"/><text x="504" y="88"><tspan font-weight="600">attach</tspan>: write .observability/</text>
+    <rect class="box" x="730" y="64" width="200" height="38" rx="6"/><text x="744" y="88"><tspan font-weight="600">verify</tspan>: test span, metric, log</text>
+  </g>
+  <path class="ln" d="M240,83 L268,83"/><path class="ln" d="M460,83 L488,83"/><path class="ln" d="M700,83 L728,83"/>
+
+  <!-- project -->
+  <rect class="svc" x="30" y="160" width="270" height="250" rx="10"/>
+  <text class="h" x="48" y="186">Your project (code unchanged)</text>
+  <rect class="box" x="48" y="200" width="234" height="58" rx="6"/>
+  <text class="t" x="62" y="222">service, started as usual through</text>
+  <text class="t" x="62" y="242" font-family="Menlo, monospace" font-size="12">run-with-otel.sh &lt;command&gt;</text>
+  <text class="s" x="48" y="282">Java: OpenTelemetry Java agent</text>
+  <text class="s" x="48" y="300">Python: opentelemetry-instrument</text>
+  <text class="s" x="48" y="318">Node: auto-instrumentations (--require)</text>
+  <text class="s" x="48" y="336">Go: SDK snippet (the one code change)</text>
+  <rect class="box" x="48" y="350" width="234" height="44" rx="6"/>
+  <text class="t" x="62" y="370" font-family="Menlo, monospace" font-size="12">.observability/</text>
+  <text class="s" x="62" y="386">configs, otel.env, compose.yaml</text>
+  <path class="ln dash" d="M560,102 C560,140 260,130 230,158"/>
+
+  <!-- collector -->
+  <rect class="col" x="360" y="190" width="250" height="190" rx="10"/>
+  <text class="h" x="378" y="216">OpenTelemetry Collector</text>
+  <text class="t" x="378" y="242">receivers: otlp (4317, 4318)</text>
+  <text class="s" x="378" y="260">+ prometheus scrape of an existing</text>
+  <text class="s" x="378" y="276">  /metrics endpoint, if detected</text>
+  <text class="t" x="378" y="302">processors: memory_limiter,</text>
+  <text class="t" x="378" y="320">  resource_detection</text>
+  <text class="t" x="378" y="346">connector: span_metrics</text>
+  <text class="s" x="378" y="364">(rate, errors, latency per operation)</text>
+  <path class="ln" d="M282,229 L358,250"/>
+  <text class="lab" x="306" y="222">OTLP</text>
+  <text class="lab" x="306" y="272">:4318</text>
+
+  <!-- backends -->
+  <rect class="be" x="680" y="160" width="270" height="64" rx="8"/>
+  <text class="h" x="698" y="184">Jaeger v2</text><text class="s" x="698" y="204">traces, in memory · UI :16686</text>
+  <rect class="be" x="680" y="252" width="270" height="64" rx="8"/>
+  <text class="h" x="698" y="276">Prometheus</text><text class="s" x="698" y="296">metrics via its OTLP receiver · :9090</text>
+  <rect class="be" x="680" y="344" width="270" height="64" rx="8"/>
+  <text class="h" x="698" y="368">OpenSearch</text><text class="s" x="698" y="388">logs, index otel-logs-* · :9200</text>
+  <path class="ln" d="M610,240 L678,196"/><text class="lab" x="622" y="206">traces</text>
+  <path class="ln" d="M610,285 L678,284"/><text class="lab" x="620" y="278">metrics</text>
+  <path class="ln" d="M610,330 L678,372"/><text class="lab" x="626" y="366">logs</text>
+
+  <rect class="be" x="680" y="448" width="270" height="64" rx="8"/>
+  <text class="h" x="698" y="472">Grafana</text><text class="s" x="698" y="492">data sources + starter dashboard · :3000</text>
+  <path class="ln dash" d="M815,408 L815,446"/>
+  <path class="ln dash" d="M955,192 C975,300 975,420 952,470"/>
+  <path class="ln dash" d="M952,286 C966,360 966,430 952,478"/>
+
+  <!-- verify -->
+  <path class="ln dash" d="M830,102 C830,150 640,150 600,188"/>
+  <text class="lab" x="650" y="136">test signals in, then each backend is asked</text>
+
+  <!-- prodproxy -->
+  <rect class="box" x="30" y="448" width="580" height="124" rx="10"/>
+  <text class="h" x="48" y="474">What comes next: prodproxy</text>
+  <text class="t" x="48" y="498">otel-attach makes a project observable. prodproxy then reads that observability,</text>
+  <text class="t" x="48" y="518">read-only (Jaeger traces, OpenSearch logs, Prometheus metrics), builds a replica</text>
+  <text class="t" x="48" y="538">and replays production-shaped load, so a coding agent can prove its fix.</text>
+  <text class="s" x="48" y="560">Layout and versions follow the OpenTelemetry Astronomy Shop (Apache-2.0).</text>
+  <path class="ln dash" d="M612,470 C650,450 650,420 678,398"/>
+</svg>

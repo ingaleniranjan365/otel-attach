@@ -1,0 +1,22 @@
+[project]
+name = "otel-attach"
+version = "0.1.0"
+description = "Attach standard OpenTelemetry observability (Collector, Jaeger, Prometheus, OpenSearch, Grafana) to any project, without editing its code."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0",
+    "mcp>=1.10",
+]
+
+[project.scripts]
+otel-attach = "otel_attach.cli:main"
+otel-attach-mcp = "otel_attach.mcp_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["otel_attach"]

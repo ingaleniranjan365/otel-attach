@@ -1,0 +1,8 @@
+otel-attach
+Copyright 2026 Niranjan Ingale
+
+The observability stack it generates (OpenTelemetry Collector, Jaeger, Prometheus, OpenSearch, Grafana), its layout,
+component versions and several conventions (exporter names, Prometheus OTLP settings, the Java agent version) follow
+the OpenTelemetry Astronomy Shop, https://github.com/open-telemetry/opentelemetry-demo, Copyright The OpenTelemetry
+Authors, licensed under the Apache License, Version 2.0. No files are copied from it; generated files say where their
+layout comes from.
