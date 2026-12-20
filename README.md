@@ -2,6 +2,10 @@
 
 ### Give it a project. It attaches standard OpenTelemetry observability without touching your code.
 
+[![otel-attach explained in under 2 minutes: a narrated, animated explainer](docs/video/otel-attach-explainer.png)](https://ingaleniranjan365.github.io/prodproxy/video/#otel-attach)
+
+*A narrated explainer, under 2 minutes ([watch](https://ingaleniranjan365.github.io/prodproxy/video/#otel-attach), [download](docs/video/otel-attach-explainer.mp4)).*
+
 otel-attach reads a repository and works out what runs in it: languages, frameworks, entry points, ports, logging, and
 any metrics or OpenTelemetry already there. Then it writes everything needed to see that service's traces, metrics and
 logs into one folder, `.observability/`:
