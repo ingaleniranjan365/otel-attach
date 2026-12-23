@@ -30,7 +30,9 @@ the right answer, but it's built for its own 15 services.
 otel-attach turns that answer into a repeatable step: detect, show the plan, write the files, then prove the data
 arrives. It's also the first half of [prodproxy](https://github.com/ingaleniranjan365/prodproxy): otel-attach makes a
 project observable, and prodproxy reads that observability, read-only, to build a production-like replica for a coding
-agent.
+agent. When a project has no observability at all, prodproxy calls otel-attach itself: `detect` tells it how to run
+the service, and the service runs with OpenTelemetry attached while the agent reproduces the bug and proves its fix
+([prodproxy's local evidence](https://github.com/ingaleniranjan365/prodproxy/blob/main/docs/WITHOUT_PRODUCTION.md#local-evidence)).
 
 ## Two-minute start
 
