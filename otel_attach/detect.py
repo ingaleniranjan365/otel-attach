@@ -41,9 +41,10 @@ LOGGING = {"java": [("logback", ("logback",)), ("log4j2", ("log4j-core", "log4j2
            "go": [("zap", ("go.uber.org/zap",)), ("zerolog", ("rs/zerolog",)), ("slog", ()), ("logrus", ("sirupsen/logrus",))]}
 
 # "port": 8081 or port: 8081 in json/yaml config; server.port=8080 in Spring properties; .listen(8081) / port(8081) /
-# :8080" or port=8000 in code; EXPOSE 8080 in Dockerfiles
+# :8080" or port=8000 in code; a ("host", 8000) bind address, as Python's http.server, socketserver and asyncio take;
+# EXPOSE 8080 in Dockerfiles
 PORT_CONFIG = re.compile(r'"?(?:port|http[_.]?port|server[_.]port)"?\s*[:=]\s*"?(\d{2,5})\b', re.I)
-PORT_CODE = re.compile(r'(?:\.listen|\blisten|\bport)\s*\(\s*(\d{2,5})\b|"(?:0\.0\.0\.0|localhost)?:(\d{2,5})"|\bport\s*=\s*(\d{2,5})\b')
+PORT_CODE = re.compile(r'(?:\.listen|\blisten|\bport)\s*\(\s*(\d{2,5})\b|"(?:0\.0\.0\.0|localhost)?:(\d{2,5})"|\bport\s*=\s*(\d{2,5})\b|\(\s*["\'](?:0\.0\.0\.0|127\.0\.0\.1|localhost|::|)["\']\s*,\s*(\d{2,5})\s*\)')
 # a route that serves Prometheus metrics: .route("/metrics"), @GetMapping("/metrics"), app.get('/metrics'), "/actuator/prometheus"
 METRICS_ROUTE = re.compile(r"""['"](/(?:[\w-]+/)*(?:metrics|prometheus))['"]""")
 EXPOSE = re.compile(r"^\s*EXPOSE\s+(\d{2,5})", re.M)
@@ -109,7 +110,7 @@ def _ports(svc_dir: Path, sources: list[Path]) -> tuple[list[int], list[str], in
                 found.setdefault(int(m.group(1)), f"config {rel}")
     for p in sources[:1500]:
         for m in PORT_CODE.finditer(_read(p, 100_000)):
-            v = int(m.group(1) or m.group(2) or m.group(3))
+            v = int(m.group(1) or m.group(2) or m.group(3) or m.group(4))
             found.setdefault(v, f"code {p.relative_to(svc_dir)}")
     ports = [p for p in found if 80 <= p <= 65535]
     rank = lambda p: (0 if found[p].startswith("config") else 1 if found[p].startswith("code") else 2, p)
